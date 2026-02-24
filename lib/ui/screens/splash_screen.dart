@@ -17,6 +17,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void initState() {
+    super.initState();
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
     _lineController = AnimationController(
       vsync: this,
@@ -36,31 +37,27 @@ class _SplashScreenState extends State<SplashScreen>
     final repository = BookRepository();
     String? bookId;
 
-     final results = await Future.wait([
-    Future.delayed(const Duration(milliseconds: 1500)),
-    _fetchBookId(repository),
-  ]);
+    final results = await Future.wait([
+      Future.delayed(const Duration(milliseconds: 1500)),
+      _fetchBookId(repository),
+    ]);
 
     bookId = results[1] as String?;
 
-    if(!mounted) return;
-
+    if (!mounted) return;
 
     Navigator.of(context).pushReplacement(
-    PageRouteBuilder(
-      pageBuilder: (_, animation, __) => BookScreen(preloadedBookId: bookId),
-      transitionsBuilder: (_, animation, __, child) {
-        return FadeTransition(
-          opacity: CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeIn,      
-          ),
-          child: child,
-        );
-      },
-      transitionDuration: const Duration(milliseconds: 600), 
-    ),
-  );
+      PageRouteBuilder(
+        pageBuilder: (_, animation, __) => BookScreen(preloadedBookId: bookId),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeIn),
+            child: child,
+          );
+        },
+        transitionDuration: const Duration(milliseconds: 600),
+      ),
+    );
   }
 
   Future<String?> _fetchBookId(BookRepository repository) async {
@@ -69,14 +66,12 @@ class _SplashScreenState extends State<SplashScreen>
     } catch (_) {
       return null;
     }
-
+  }
 
   @override
   void dispose() {
     _lineController.dispose();
     super.dispose();
-  }
-
   }
 
   @override

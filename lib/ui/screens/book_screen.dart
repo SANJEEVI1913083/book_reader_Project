@@ -77,7 +77,6 @@ class _BookScreenState extends State<BookScreen> {
                 if (_pageController.hasClients) {
                   _pageController.jumpToPage(0);
                 }
-                // Refresh always calls /new for a fresh book (no preloaded ID)
                 context.read<BookBloc>().add(const FetchBookEvent());
               },
             ),
@@ -154,7 +153,6 @@ class _BookScreenState extends State<BookScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Previous arrow
           IconButton(
             onPressed: _goToPreviousPage,
             icon: Icon(
@@ -166,7 +164,6 @@ class _BookScreenState extends State<BookScreen> {
             ),
           ),
 
-          // Dot indicators
           Row(
             mainAxisSize: MainAxisSize.min,
             children: List.generate(totalPages, (index) {
@@ -186,7 +183,6 @@ class _BookScreenState extends State<BookScreen> {
             }),
           ),
 
-          // Next arrow
           IconButton(
             onPressed: () => _goToNextPage(totalPages),
             icon: Icon(

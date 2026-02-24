@@ -16,17 +16,13 @@ class BookPageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final availableWidth = screenWidth - 32;
-    final scaleFactor = MediaQuery.of(context).size.height / page.height;
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Container(
-          width: availableWidth,
-          height: page.height * scaleFactor,
+          width: page.width,
+          height: page.height,
           decoration: BoxDecoration(
             color: Colors.white30,
             borderRadius: BorderRadius.circular(8),
